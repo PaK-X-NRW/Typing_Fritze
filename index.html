@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typing Fritze -- Tipptrainer fuer eigene Texte</title>
+  <meta name="description" content="Local-first Tipptrainer fuer eigene deutschsprachige Texte. Alle Daten bleiben im Browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1b1f24">
+
+  <!-- Alle Pfade sind relativ, damit die App unter jedem Unterpfad laeuft
+       (GitHub Pages liefert Projektseiten unter /<repo>/ aus). -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/typing.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="appbar">
+    <a class="appbar__brand" href="#/">
+      <span class="appbar__mark" aria-hidden="true">TF</span>
+      <span>Typing Fritze</span>
+    </a>
+    <span class="appbar__hint">Alle Daten bleiben auf diesem Geraet</span>
+    <span id="offline-badge" class="badge badge--offline" hidden>offline</span>
+    <label class="appbar__profile">
+      <span class="appbar__profile-label">Profil</span>
+      <select id="profile-switch" class="input input--compact" aria-label="Aktives Profil"></select>
+    </label>
+  </header>
+
+  <div class="shell">
+    <nav id="nav" class="nav" aria-label="Hauptnavigation">
+      <a class="nav__link" href="#/">Start</a>
+      <a class="nav__link" href="#/import">Text importieren</a>
+      <a class="nav__link" href="#/uebungen">Uebungen</a>
+      <a class="nav__link" href="#/fortschritt">Fortschritt</a>
+      <a class="nav__link" href="#/profil">Profile</a>
+      <a class="nav__link" href="#/daten">Daten</a>
+      <a class="nav__link" href="#/einstellungen">Einstellungen</a>
+    </nav>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="view">
+        <p class="muted">Lokale Daten werden geladen ...</p>
+      </div>
+    </main>
+  </div>
+
+  <noscript>
+    <p class="noscript">
+      Diese Anwendung braucht JavaScript. Sie laeuft vollstaendig im Browser und sendet keine Daten an einen Server.
+    </p>
+  </noscript>
+
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>

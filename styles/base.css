@@ -1,0 +1,178 @@
+/* Grundlagen: Farbtoken, Reset, Typografie.
+   Das helle Schema steht auf dem blanken :root, damit jede Farbe eine
+   Definition hat, die unabhaengig von Media Queries greift. Dunkel wird
+   zweimal ergaenzt: fuer die Systemeinstellung und fuer die ausdrueckliche
+   Wahl in den Einstellungen. */
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --border: #d8dee6;
+  --border-strong: #b9c3cf;
+  --text: #1b2027;
+  --text-muted: #5c6672;
+  --accent: #1d5fd0;
+  --accent-contrast: #ffffff;
+  --accent-soft: #e3ecfb;
+  --danger: #b3261e;
+  --danger-soft: #fbe6e4;
+  --success: #17714a;
+  --success-soft: #e0f2e8;
+  --warn: #8a5a00;
+  --warn-soft: #fdf0d8;
+
+  --typed-correct: #17714a;
+  --typed-incorrect: #b3261e;
+  --typed-incorrect-bg: #fbdedb;
+  --typed-corrected: #8a5a00;
+  --typed-pending: #6b7481;
+  --typed-cursor: #1d5fd0;
+  --word-active-bg: #e8eef8;
+
+  --chart-1: #1d5fd0;
+  --chart-2: #17714a;
+  --chart-3: #8a5a00;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 16px rgba(16, 24, 40, 0.06);
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --typing-font-size: 1.4rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181d;
+    --surface: #1b2027;
+    --surface-2: #232a33;
+    --border: #2e3742;
+    --border-strong: #43505e;
+    --text: #e8edf3;
+    --text-muted: #9aa6b4;
+    --accent: #6ea2ff;
+    --accent-contrast: #0d1218;
+    --accent-soft: #1e2b3f;
+    --danger: #ff8f85;
+    --danger-soft: #3a201e;
+    --success: #6fd3a3;
+    --success-soft: #163024;
+    --warn: #e8bd6a;
+    --warn-soft: #33280f;
+
+    --typed-correct: #6fd3a3;
+    --typed-incorrect: #ff8f85;
+    --typed-incorrect-bg: #4a2320;
+    --typed-corrected: #e8bd6a;
+    --typed-pending: #7c8795;
+    --typed-cursor: #6ea2ff;
+    --word-active-bg: #232d3d;
+
+    --chart-1: #6ea2ff;
+    --chart-2: #6fd3a3;
+    --chart-3: #e8bd6a;
+
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #14181d;
+  --surface: #1b2027;
+  --surface-2: #232a33;
+  --border: #2e3742;
+  --border-strong: #43505e;
+  --text: #e8edf3;
+  --text-muted: #9aa6b4;
+  --accent: #6ea2ff;
+  --accent-contrast: #0d1218;
+  --accent-soft: #1e2b3f;
+  --danger: #ff8f85;
+  --danger-soft: #3a201e;
+  --success: #6fd3a3;
+  --success-soft: #163024;
+  --warn: #e8bd6a;
+  --warn-soft: #33280f;
+
+  --typed-correct: #6fd3a3;
+  --typed-incorrect: #ff8f85;
+  --typed-incorrect-bg: #4a2320;
+  --typed-corrected: #e8bd6a;
+  --typed-pending: #7c8795;
+  --typed-cursor: #6ea2ff;
+  --word-active-bg: #232d3d;
+
+  --chart-1: #6ea2ff;
+  --chart-2: #6fd3a3;
+  --chart-3: #e8bd6a;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Schriftgroesse des Uebungstexts, ueber die Einstellungen steuerbar. */
+:root[data-font-size="s"]  { --typing-font-size: 1.15rem; }
+:root[data-font-size="m"]  { --typing-font-size: 1.4rem; }
+:root[data-font-size="l"]  { --typing-font-size: 1.7rem; }
+:root[data-font-size="xl"] { --typing-font-size: 2.05rem; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 { margin: 0 0 0.4em; line-height: 1.25; font-weight: 600; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 1rem; }
+p { margin: 0 0 0.75em; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--accent); }
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.muted { color: var(--text-muted); }
+.strong { font-weight: 600; }
+.mono-preview { font-family: var(--font-mono); font-size: 0.85rem; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  padding: 0.5rem 0.9rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+.noscript {
+  margin: 2rem auto;
+  max-width: 40rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

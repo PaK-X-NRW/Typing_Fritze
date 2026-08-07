@@ -1,0 +1,29 @@
+# Tests der Kernlogik. Fuer das Deployment nicht noetig -- GitHub Pages liefert
+# das Repository unveraendert aus (Settings -> Pages -> Deploy from a branch).
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Kein `npm ci`: das Projekt hat bewusst keine Abhaengigkeiten.
+      - name: Tests
+        run: npm test
+
+      - name: Symbole reproduzierbar erzeugen
+        run: |
+          node tools/make-icons.mjs
+          git diff --exit-code -- assets/icons \
+            || (echo "Die erzeugten Symbole weichen vom Repository ab." && exit 1)

@@ -1,0 +1,21 @@
+# Node -- die App selbst hat keine Abhaengigkeiten, aber npm legt trotzdem an
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Betriebssystem und Editoren
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Eigene Texte und Sicherungen gehoeren NICHT ins oeffentliche Repository.
+# Sie leben im Browser bzw. im Download-Ordner. Diese Regeln sind ein
+# zusaetzlicher Schutz vor Versehen -- die Beispieldateien bleiben ausgenommen.
+typing-fritze-export-*.json
+/meine-texte/
+/private/
+*.local.md
+*.local.json

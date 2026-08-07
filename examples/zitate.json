@@ -1,0 +1,29 @@
+{
+  "title": "Sätze zum Üben",
+  "sections": [
+    {
+      "title": "Kurze Sätze",
+      "paragraphs": [
+        "Der frühe Vogel fängt den Wurm, aber die zweite Maus bekommt den Käse.",
+        "Wer nichts weiß, muss alles glauben.",
+        "Übung macht den Meister, Geduld macht ihn erträglich."
+      ]
+    },
+    {
+      "title": "Mit Sonderzeichen",
+      "paragraphs": [
+        "Schreib mir an test@beispiel.de -- Betreff: \"Rückfrage (dringend)\".",
+        "Der Pfad lautet C:\\Users\\Anna\\Dokumente; unter Linux /home/anna/.",
+        "50 % Rabatt & versandkostenfrei ab 25 € -- gültig bis 31.12.",
+        "Funktion: sum(a, b) => a + b; Ergebnis ~ 42."
+      ]
+    },
+    {
+      "title": "Längere Abschnitte",
+      "paragraphs": [
+        "Wer regelmäßig mit eigenen Texten übt, merkt schnell, dass sich die Schwierigkeiten verschieben. Am Anfang sind es die Umlaute und das Eszett, später die Zahlenreihe, und irgendwann sind es die Sonderzeichen, die man im Alltag kaum tippt.",
+        "Ein guter Übungstext ist nicht der schwerste, sondern der, den man ohnehin schreiben würde. Genau deshalb lohnt es sich, eigene Notizen, Protokolle oder Artikel zu importieren statt fremde Beispielsätze zu üben."
+      ]
+    }
+  ]
+}

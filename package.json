@@ -1,0 +1,20 @@
+{
+  "name": "typing-fritze",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first Tipptrainer fuer eigene Texte auf deutschem QWERTZ. Statische PWA ohne Build-Schritt.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "node --test \"tests/*.test.js\"",
+    "icons": "node tools/make-icons.mjs"
+  },
+  "comment": "Diese Datei wird ausschliesslich fuer die lokale Entwicklung gebraucht (Testlauf, Dev-Server, Symbolerzeugung). Die ausgelieferte App laedt keine Abhaengigkeiten und braucht keinen Build-Schritt.",
+  "dependencies": {},
+  "devDependencies": {}
+}
