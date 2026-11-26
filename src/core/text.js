@@ -54,6 +54,8 @@ const ABBREVIATIONS = [
   'z.b', 'd.h', 'u.a', 'i.d.r', 'bzw', 'ca', 'evtl', 'ggf', 'inkl', 'exkl',
   'max', 'min', 'nr', 'usw', 'vgl', 'z.t', 'u.u', 'o.a', 'sog', 'bspw',
   'dr', 'prof', 'hr', 'fr', 'st', 'bzgl', 'abb', 'tab', 'kap', 'ff', 'f',
+  // Anreden aus uebersetzter Literatur: "Mr. Dursley" ist kein Satzende.
+  'mr', 'mrs', 'ms',
   'jh', 'jhd', 'mio', 'mrd', 'tsd', 'engl', 'dt', 'etc', 'e.g', 'i.e',
 ];
 const ABBREV_SET = new Set(ABBREVIATIONS);
@@ -100,6 +102,10 @@ export function splitSentences(input) {
       const before = text.slice(start, i);
       const lastToken = (before.match(/[\p{L}.]+$/u) || [''])[0].toLowerCase().replace(/\.$/, '');
       if (ABBREV_SET.has(lastToken)) { i = end; continue; }
+      // Initialen in Namen: "Mr. H. Potter". Die Regel greift nur, wenn direkt
+      // davor schon eine Abkuerzung endete -- "der andere mit einem G." ist
+      // ein echtes Satzende und bleibt eines.
+      if (/\.\s\p{Lu}$/u.test(before)) { i = end; continue; }
       // Ordnungszahlen und Datumsangaben: "am 3. Januar".
       if (/\d$/.test(before)) { i = end; continue; }
     }

@@ -36,6 +36,22 @@ test('trennt nicht nach gaengigen Abkuerzungen', () => {
   assert.equal(splitSentences('Vgl. Dr. Meier und Prof. Schmidt heute.').length, 1);
 });
 
+test('trennt nicht nach Anreden wie Mr. und Mrs.', () => {
+  assert.deepEqual(
+    splitSentences('Mr. und Mrs. Dursley waren stolz darauf. Sie hatten ein Geheimnis.'),
+    ['Mr. und Mrs. Dursley waren stolz darauf.', 'Sie hatten ein Geheimnis.'],
+  );
+});
+
+test('trennt nicht nach Initialen hinter einer Abkuerzung', () => {
+  assert.equal(splitSentences('Der Brief ging an Mr. H. Potter im Ligusterweg.').length, 1);
+  // Ohne vorangehende Abkuerzung bleibt der Punkt ein Satzende.
+  assert.deepEqual(
+    splitSentences('Der andere mit einem G. "Der von Harry ist besser."'),
+    ['Der andere mit einem G.', '"Der von Harry ist besser."'],
+  );
+});
+
 test('trennt nicht nach Ordnungszahlen', () => {
   assert.deepEqual(
     splitSentences('Am 3. Januar kam Post. Sie war wichtig.'),

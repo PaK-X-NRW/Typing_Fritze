@@ -31,6 +31,7 @@ export default async function renderDashboard() {
       button('Zu den Uebungen', { onClick: () => navigate('/uebungen') }))));
 
   view.appendChild(el('div', { class: 'stat-grid' },
+    stat('Ø WPM', fmt.wpm(summary.averageWpm), 'letzte 10 Durchlaeufe'),
     stat('Ø Netto-WPM', fmt.wpm(summary.averageNetWpm), 'letzte 10 Durchlaeufe'),
     stat('Ø Genauigkeit', fmt.percent(summary.averageAccuracy), 'letzte 10 Durchlaeufe'),
     stat('Bestwert Netto-WPM', fmt.wpm(summary.bestNetWpm), 'vollstaendige Durchlaeufe'),
